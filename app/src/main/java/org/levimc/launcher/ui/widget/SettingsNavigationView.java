@@ -1,3 +1,4 @@
+// Vanta Launcher modification: set horizontal segment height to 48dp.
 package org.levimc.launcher.ui.widget;
 
 import android.content.Context;
@@ -89,7 +90,7 @@ public class SettingsNavigationView extends LinearLayout {
     private void layoutSegment(TextView label) {
         label.setLayoutParams(new LayoutParams(
                 vertical ? LayoutParams.MATCH_PARENT : LayoutParams.WRAP_CONTENT,
-                vertical ? verticalRowHeight : dp(40)));
+                vertical ? verticalRowHeight : dp(48)));
         label.setGravity(vertical ? Gravity.START | Gravity.CENTER_VERTICAL : Gravity.CENTER);
     }
 

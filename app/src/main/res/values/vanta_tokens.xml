@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Vanta Launcher dark graphite + Electric Cobalt design tokens -->
+    <color name="vanta_bg">#111316</color>
+    <color name="vanta_surface">#181B20</color>
+    <color name="vanta_surface_elevated">#20242B</color>
+    <color name="vanta_surface_pressed">#272C35</color>
+    <color name="vanta_border">#2B3038</color>
+    <color name="vanta_border_strong">#3B424E</color>
+
+    <color name="vanta_accent">#3D7AF5</color>
+    <color name="vanta_accent_pressed">#2F63CC</color>
+    <color name="vanta_accent_subtle">#1A2742</color>
+    <color name="vanta_accent_text">#6EA0FF</color>
+    <color name="vanta_on_accent">#FFFFFF</color>
+
+    <color name="vanta_text_primary">#F3F5F8</color>
+    <color name="vanta_text_secondary">#9AA3B2</color>
+    <color name="vanta_text_muted">#687182</color>
+
+    <color name="vanta_danger">#F05252</color>
+    <color name="vanta_danger_bg">#2D1619</color>
+    <color name="vanta_warning">#E5A024</color>
+    <color name="vanta_warning_bg">#2B2212</color>
+    <color name="vanta_success">#2FB573</color>
+
+    <color name="vanta_scrim">#B30B0D10</color>
+    <color name="vanta_ripple">#266EA0FF</color>
+
+    <!-- Spacing -->
+    <dimen name="vanta_space_xxs">2dp</dimen>
+    <dimen name="vanta_space_xs">4dp</dimen>
+    <dimen name="vanta_space_sm">8dp</dimen>
+    <dimen name="vanta_space_md">12dp</dimen>
+    <dimen name="vanta_space_lg">16dp</dimen>
+    <dimen name="vanta_space_xl">20dp</dimen>
+    <dimen name="vanta_space_xxl">24dp</dimen>
+    <dimen name="vanta_space_huge">32dp</dimen>
+
+    <!-- Sharp corners -->
+    <dimen name="vanta_radius_none">0dp</dimen>
+    <dimen name="vanta_radius_xs">2dp</dimen>
+    <dimen name="vanta_radius_sm">4dp</dimen>
+    <dimen name="vanta_radius_md">6dp</dimen>
+    <dimen name="vanta_radius_lg">8dp</dimen>
+
+    <!-- Component dimensions -->
+    <dimen name="vanta_stroke">1dp</dimen>
+    <dimen name="vanta_accent_bar_height">2dp</dimen>
+    <dimen name="vanta_accent_bar_width">3dp</dimen>
+    <dimen name="vanta_touch_min">48dp</dimen>
+    <dimen name="vanta_topbar_height">56dp</dimen>
+    <dimen name="vanta_bottomnav_height">64dp</dimen>
+    <dimen name="vanta_play_cta_height">56dp</dimen>
+    <dimen name="vanta_icon_sm">16dp</dimen>
+    <dimen name="vanta_icon_md">20dp</dimen>
+    <dimen name="vanta_icon_lg">24dp</dimen>
+    <dimen name="vanta_logo_topbar">28dp</dimen>
+    <dimen name="vanta_logo_splash">84dp</dimen>
+    <dimen name="vanta_chip_min_height">28dp</dimen>
+    <dimen name="vanta_handle_width">36dp</dimen>
+    <dimen name="vanta_handle_height">4dp</dimen>
+
+    <!-- Typography sizes -->
+    <dimen name="vanta_text_display">28sp</dimen>
+    <dimen name="vanta_text_headline">20sp</dimen>
+    <dimen name="vanta_text_title">16sp</dimen>
+    <dimen name="vanta_text_body">14sp</dimen>
+    <dimen name="vanta_text_label">12sp</dimen>
+    <dimen name="vanta_text_meta">11sp</dimen>
+    <dimen name="vanta_text_micro">10sp</dimen>
+</resources>

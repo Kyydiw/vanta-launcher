@@ -1,3 +1,4 @@
+// Vanta Launcher modification: updated default chrome fallback color to dark graphite.
 package org.levimc.launcher.util;
 
 import android.app.Activity;
@@ -744,7 +745,7 @@ public class PersonalizationManager {
 
     private int getGlassColor(boolean isDark) {
         // A fully transparent wallpaper counts as no wallpaper (Windows): solid surfaces.
-        if (getBackgroundOpacity() == 0) return isDark ? 0xFF151518 : 0xFFF1F8E9;
+        if (getBackgroundOpacity() == 0) return isDark ? 0xFF181B20 : 0xFF181B20;
         int alpha = 50;
         return isDark ? Color.argb(alpha, 25, 25, 25) : Color.argb(alpha, 255, 255, 255);
     }

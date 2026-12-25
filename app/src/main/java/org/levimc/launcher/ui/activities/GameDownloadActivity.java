@@ -1,3 +1,4 @@
+// Vanta Launcher modification: updated active nav tab after switching to 4-tab bottom navigation.
 package org.levimc.launcher.ui.activities;
 
 import android.content.Intent;
@@ -254,7 +255,7 @@ public class GameDownloadActivity extends BaseActivity implements GameDownloads.
     @Override
     protected void onResume() {
         super.onResume();
-        setActiveNavTab(R.id.nav_tab_download);
+        setActiveNavTab(0);
         syncAccount(true);
         if (!loadingLocal) loadLocal();
         refreshInstalled();

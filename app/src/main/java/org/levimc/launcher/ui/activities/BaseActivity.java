@@ -222,8 +222,12 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     private static final int[] NAV_TAB_IDS = {
-            R.id.nav_tab_launch, R.id.nav_tab_download, R.id.nav_tab_instances,
-            R.id.nav_tab_about, R.id.nav_tab_settings
+            R.id.nav_tab_launch, R.id.nav_tab_instances, R.id.nav_tab_mods, R.id.nav_tab_settings
+    };
+
+    private static final int[] NAV_INDICATOR_IDS = {
+            R.id.nav_tab_launch_indicator, R.id.nav_tab_instances_indicator,
+            R.id.nav_tab_mods_indicator, R.id.nav_tab_settings_indicator
     };
 
     private void setupBaseNavBar() {
@@ -279,9 +283,8 @@ public class BaseActivity extends AppCompatActivity {
         }
 
         bindNavTab(R.id.nav_tab_launch, MainActivity.class);
-        bindNavTab(R.id.nav_tab_download, GameDownloadActivity.class);
         bindNavTab(R.id.nav_tab_instances, InstancesActivity.class);
-        bindNavTab(R.id.nav_tab_about, AboutActivity.class);
+        bindNavTab(R.id.nav_tab_mods, ModsFullscreenActivity.class);
         bindNavTab(R.id.nav_tab_settings, SettingsActivity.class);
 
         refreshNavAccountUI();
@@ -323,21 +326,28 @@ public class BaseActivity extends AppCompatActivity {
     private void styleNavTab(@Nullable View view, boolean active) {
         if (!(view instanceof TextView)) return;
         TextView tab = (TextView) view;
-        int iconSize = getResources().getDimensionPixelSize(R.dimen.levi_navbar_icon_size);
+        int iconSize = getResources().getDimensionPixelSize(R.dimen.vanta_icon_md);
         android.graphics.drawable.Drawable[] icons = tab.getCompoundDrawablesRelative();
         for (android.graphics.drawable.Drawable icon : icons) {
             if (icon != null) icon.setBounds(0, 0, iconSize, iconSize);
         }
         tab.setCompoundDrawablesRelative(icons[0], icons[1], icons[2], icons[3]);
-        // As in v1.6.1: no pill behind the active tab; it is bold in the primary text color and
-        // the other tabs use the secondary text color.
-        int text = ContextCompat.getColor(this, active ? R.color.text_primary : R.color.text_secondary);
+        int accent = UiKit.accent(this);
+        int text = active ? accent : ContextCompat.getColor(this, R.color.vanta_text_secondary);
         tab.setTextColor(text);
-        tab.setTypeface(Typeface.create(tab.getTypeface(), active ? Typeface.BOLD : Typeface.NORMAL));
+        tab.setTypeface(Typeface.create("sans-serif-medium", active ? Typeface.BOLD : Typeface.NORMAL));
         TextViewCompat.setCompoundDrawableTintList(tab, ColorStateList.valueOf(text));
-        android.util.TypedValue ripple = new android.util.TypedValue();
-        getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
-        tab.setBackgroundResource(ripple.resourceId);
+        int idx = -1;
+        for (int i = 0; i < NAV_TAB_IDS.length; i++) {
+            if (NAV_TAB_IDS[i] == tab.getId()) { idx = i; break; }
+        }
+        if (idx >= 0) {
+            View ind = findViewById(NAV_INDICATOR_IDS[idx]);
+            if (ind != null) {
+                ind.setBackgroundColor(accent);
+                ind.setVisibility(active ? View.VISIBLE : View.INVISIBLE);
+            }
+        }
     }
 
     /** The wallpaper was replaced in place on this page; do not recreate it for that change on resume. */
@@ -531,10 +541,12 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    protected boolean shouldUseImmersiveFullscreen() {
+        return false;
+    }
+
     protected void hideSystemUI() {
         View decorView = getWindow().getDecorView();
-
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         getWindow().setStatusBarColor(Color.TRANSPARENT);
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
 
@@ -543,6 +555,29 @@ public class BaseActivity extends AppCompatActivity {
             getWindow().setNavigationBarContrastEnforced(false);
         }
 
+        if (!shouldUseImmersiveFullscreen()) {
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                getWindow().setDecorFitsSystemWindows(false);
+                WindowInsetsController controller = decorView.getWindowInsetsController();
+                if (controller != null) {
+                    controller.setSystemBarsAppearance(
+                            0,
+                            WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+                    controller.show(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                }
+            } else {
+                decorView.setSystemUiVisibility(
+                        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                );
+            }
+            return;
+        }
+
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController controller = decorView.getWindowInsetsController();

@@ -1,3 +1,4 @@
+// Vanta Launcher modification: changed default accent color to Electric Cobalt (#3D7AF5).
 package org.levimc.launcher.util;
 
 import android.graphics.Color;
@@ -10,10 +11,11 @@ public final class ThemePalette {
     private ThemePalette() {
     }
 
-    public static final int DEFAULT_ACCENT = 0xFF10B981;
+    public static final int DEFAULT_ACCENT = 0xFF3D7AF5;
 
     /** Windows THEME_GROUPS.preset, in display order. */
     public static final int[] PRESETS = {
+            0xFF3D7AF5, // Electric Cobalt
             0xFF10B981, // emerald
             0xFF3B82F6, // blue
             0xFF8B5CF6, // violet

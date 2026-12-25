@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/vanta_accent_subtle" />
+    <stroke android:width="@dimen/vanta_stroke" android:color="@color/vanta_accent" />
+    <corners android:radius="@dimen/vanta_radius_xs" />
+</shape>

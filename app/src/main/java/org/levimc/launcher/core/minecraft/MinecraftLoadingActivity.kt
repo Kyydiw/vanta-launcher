@@ -1,3 +1,4 @@
+// Vanta Launcher modification: keep MinecraftLoadingActivity immersive fullscreen.
 package org.levimc.launcher.core.minecraft
 
 import android.animation.ValueAnimator
@@ -95,6 +96,8 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
     }
 
     override fun shouldSkipNavBar(): Boolean = true
+
+    override fun shouldUseImmersiveFullscreen(): Boolean = true
 
     override fun avoidsCutoutWithoutShell(): Boolean = false
 

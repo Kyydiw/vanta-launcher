@@ -518,6 +518,8 @@ public class MainActivity extends BaseActivity {
         }
         binding.miscPkgRow.setOnClickListener(v -> startActivity(org.levimc.launcher.ui.packages.PackagesActivity.intent(
                 this, versionManager != null ? versionManager.getSelectedVersion() : null, null)));
+        binding.vantaHomeDownloadsRow.setOnClickListener(v -> startActivity(new Intent(this, GameDownloadActivity.class)));
+        binding.vantaHomeAboutRow.setOnClickListener(v -> startActivity(new Intent(this, AboutActivity.class)));
     }
 
     /** Colors that depend on the chosen theme color, and the per-category icon chips. */
@@ -525,7 +527,7 @@ public class MainActivity extends BaseActivity {
         int accent = UiKit.accent(this);
         int onAccent = ThemePalette.onAccent(accent);
         GradientDrawable launchFill = new GradientDrawable();
-        launchFill.setCornerRadius(UiKit.dp(this, 14));
+        launchFill.setCornerRadius(getResources().getDimension(R.dimen.vanta_radius_sm));
         launchFill.setColor(accent);
         binding.homeLaunchGroup.setBackground(launchFill);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -669,28 +671,39 @@ public class MainActivity extends BaseActivity {
         if (installed != null) allVersions.addAll(installed);
         if (custom != null) allVersions.addAll(custom);
 
-        View popupView = LayoutInflater.from(this).inflate(R.layout.popup_instance_selector, null);
-        new PersonalizationManager(this).applyAccentToView(popupView, this);
-        PopupWindow popup = new PopupWindow(popupView,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                true);
-        popup.setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
-        popup.setElevation(16f);
-        popup.setOutsideTouchable(true);
+        View sheetView = LayoutInflater.from(this).inflate(R.layout.popup_instance_selector, null);
+        com.google.android.material.bottomsheet.BottomSheetDialog sheet =
+                new com.google.android.material.bottomsheet.BottomSheetDialog(this);
+        sheet.setContentView(sheetView);
+        if (sheet.getWindow() != null) {
+            View bottomSheet = sheet.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if (bottomSheet != null) bottomSheet.setBackgroundColor(Color.TRANSPARENT);
+        }
 
-        RecyclerView recycler = popupView.findViewById(R.id.recycler_instances);
+        RecyclerView recycler = sheetView.findViewById(R.id.recycler_instances);
+        TextView emptyLabel = sheetView.findViewById(R.id.sheet_empty_versions);
         recycler.setLayoutManager(new LinearLayoutManager(this));
 
         GameVersion selectedVersion = versionManager.getSelectedVersion();
         InstancePopupAdapter adapter = new InstancePopupAdapter(allVersions, selectedVersion);
         recycler.setAdapter(adapter);
 
-        android.widget.EditText searchInput = popupView.findViewById(R.id.search_input);
+        if (allVersions.isEmpty()) {
+            if (emptyLabel != null) emptyLabel.setVisibility(View.VISIBLE);
+            recycler.setVisibility(View.GONE);
+        } else {
+            if (emptyLabel != null) emptyLabel.setVisibility(View.GONE);
+            recycler.setVisibility(View.VISIBLE);
+        }
+
+        android.widget.EditText searchInput = sheetView.findViewById(R.id.search_input);
         searchInput.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 adapter.filter(s.toString());
+                boolean empty = adapter.getItemCount() == 0;
+                if (emptyLabel != null) emptyLabel.setVisibility(empty ? View.VISIBLE : View.GONE);
+                recycler.setVisibility(empty ? View.GONE : View.VISIBLE);
             }
             @Override public void afterTextChanged(android.text.Editable s) {}
         });
@@ -699,15 +712,10 @@ public class MainActivity extends BaseActivity {
             versionManager.selectVersion(version);
             viewModel.setCurrentVersion(version);
             setTextMinecraftVersion();
-            popup.dismiss();
+            sheet.dismiss();
         });
 
-        popupView.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-        int popupWidth = popupView.getMeasuredWidth();
-        int anchorWidth = binding.selectVersionButton.getWidth();
-        int xOffset = anchorWidth - popupWidth;
-        popup.showAsDropDown(binding.selectVersionButton, xOffset, 4);
+        sheet.show();
     }
 
     private static class InstancePopupAdapter extends RecyclerView.Adapter<InstancePopupAdapter.VH> {

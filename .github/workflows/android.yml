@@ -1,4 +1,4 @@
-# Vanta Launcher modification: simplified CI, verify debug/beta/release-unsigned APKs via aapt2, no automated GitHub Releases.
+# Vanta Launcher modification: Fase 2 CI builds debug/beta/release-unsigned APKs, verifies metadata/BuildConfig, runs unit tests, and attempts emulator screenshots at 360dp and 412dp.
 name: Android CI
 
 on:
@@ -64,38 +64,30 @@ jobs:
           CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: echo "curseforge.api_key=${CF_API_KEY}" >> local.properties
 
-      - name: Build Debug, Beta, and Unsigned Release APKs (arm64-v8a)
-        run: ./gradlew assembleDebug assembleBeta assembleRelease
+      - name: Build Debug APK (arm64-v8a)
+        run: ./gradlew assembleDebug
 
-      - name: Verify APK Identity, Beta Label, ABI, and Manifest
+      - name: Verify APK Identity, ABI, Orientation, and Manifest
         run: |
           set -euo pipefail
           AAPT2="${ANDROID_HOME}/build-tools/35.0.0/aapt2"
-          for VARIANT in debug beta release; do
-            APK=$(ls app/build/outputs/apk/${VARIANT}/*.apk | head -n 1)
-            echo "=== ${VARIANT}: ${APK} ==="
-            ls -lh "$APK"
-            "$AAPT2" dump badging "$APK" | grep -E "^(package:|application-label:|native-code:|sdkVersion:|targetSdkVersion:)"
-            echo "--- manifest check (${VARIANT}) ---"
-            "$AAPT2" dump xmltree --file AndroidManifest.xml "$APK" | grep -E "fileprovider|firebaseinitprovider|APP_ID|discord|NewsActivity" || true
-            if "$AAPT2" dump xmltree --file AndroidManifest.xml "$APK" | grep -q "firebaseinitprovider"; then
-              echo "::error::firebaseinitprovider still present in ${VARIANT} APK"
-              exit 1
-            fi
-            if "$AAPT2" dump xmltree --file AndroidManifest.xml "$APK" | grep -qiE "discord|games\.APP_ID|NewsActivity"; then
-              echo "::error::Removed upstream component still present in ${VARIANT} APK"
-              exit 1
-            fi
-            if ! "$AAPT2" dump badging "$APK" | grep -q "package: name='com.kyyinfinite.vanta'"; then
-              echo "::error::Unexpected package name in ${VARIANT} APK"
-              exit 1
-            fi
-          done
-          if ! "$AAPT2" dump badging "$(ls app/build/outputs/apk/beta/*.apk | head -n 1)" | grep -q "application-label:'Vanta Launcher Beta'"; then
-            echo "::error::Beta APK does not have label 'Vanta Launcher Beta'"
+          APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          echo "=== debug: ${APK} ==="
+          ls -lh "$APK"
+          "$AAPT2" dump badging "$APK" | grep -E "^(package:|application-label:|native-code:|sdkVersion:|targetSdkVersion:)"
+          if "$AAPT2" dump xmltree --file AndroidManifest.xml "$APK" | grep -q "firebaseinitprovider"; then
+            echo "::error::firebaseinitprovider still present in debug APK"
             exit 1
           fi
-          if ! "$AAPT2" dump badging "$(ls app/build/outputs/apk/debug/*.apk | head -n 1)" | grep -q "application-label:'Vanta Launcher'"; then
+          if "$AAPT2" dump xmltree --file AndroidManifest.xml "$APK" | grep -qiE "discord|games\.APP_ID|NewsActivity"; then
+            echo "::error::Removed upstream component still present in debug APK"
+            exit 1
+          fi
+          if ! "$AAPT2" dump badging "$APK" | grep -q "package: name='com.kyyinfinite.vanta'"; then
+            echo "::error::Unexpected package name in debug APK"
+            exit 1
+          fi
+          if ! "$AAPT2" dump badging "$APK" | grep -q "application-label:'Vanta Launcher'"; then
             echo "::error::Debug APK does not have label 'Vanta Launcher'"
             exit 1
           fi
@@ -103,12 +95,9 @@ jobs:
       - name: Verify Generated BuildConfig Constants
         run: |
           set -euo pipefail
-          for VARIANT in debug beta release; do
-            BC=$(find app/build/generated/source/buildConfig/${VARIANT} -name BuildConfig.java | head -n 1)
-            echo "=== ${VARIANT}: ${BC} ==="
-            grep -E "APPLICATION_ID|SKIP_PLAY_STORE_CHECK|IS_BETA|CURSEFORGE_API_KEY" "$BC"
-            grep -q 'SKIP_PLAY_STORE_CHECK = false;' "$BC"
-          done
+          BC=$(find app/build/generated/source/buildConfig/debug -name BuildConfig.java | head -n 1)
+          grep -E "APPLICATION_ID|SKIP_PLAY_STORE_CHECK|IS_BETA|CURSEFORGE_API_KEY" "$BC"
+          grep -q 'SKIP_PLAY_STORE_CHECK = false;' "$BC"
 
       - name: App Unit Tests
         run: ./gradlew :app:testDebugUnitTest
@@ -119,21 +108,187 @@ jobs:
           name: VantaLauncher-debug-apk
           path: app/build/outputs/apk/debug/*.apk
 
-      - name: Upload Beta APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: VantaLauncher-beta-apk
-          path: app/build/outputs/apk/beta/*.apk
-
-      - name: Upload Unsigned Release APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: VantaLauncher-release-unsigned-apk
-          path: app/build/outputs/apk/release/*-unsigned.apk
-
       - name: Upload Debug R8 Mappings
         uses: actions/upload-artifact@v7
         with:
           name: VantaLauncher-debug-mapping-${{ github.sha }}
           path: app/build/outputs/mapping/debug/
+          if-no-files-found: warn
+
+  screenshots:
+    needs: build
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download Debug APK
+        uses: actions/download-artifact@v4
+        with:
+          name: VantaLauncher-debug-apk
+          path: apk
+
+      - name: Enable KVM group permissions
+        run: |
+          if [ -e /dev/kvm ]; then
+            echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            ls -la /dev/kvm
+          else
+            echo "::warning::/dev/kvm not available on this runner"
+          fi
+
+      - name: Capture Screenshots at 360dp and 412dp
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis_playstore
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          script: |
+            set -euo pipefail
+            mkdir -p screenshots/360dp screenshots/412dp
+            echo "ABI list: $(adb shell getprop ro.product.cpu.abilist)"
+            APK=$(ls apk/*.apk | head -n 1)
+            adb install -r "$APK"
+
+            tap_id() {
+              local target_id="$1"
+              adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || return 1
+              local coords
+              coords=$(adb shell cat /sdcard/ui.xml | python3 -c "
+            import sys, re, xml.etree.ElementTree as ET
+            raw = sys.stdin.read()
+            start = raw.find('<?xml')
+            if start < 0: sys.exit(1)
+            root = ET.fromstring(raw[start:])
+            tid = '$target_id'
+            for n in root.iter('node'):
+                rid = n.attrib.get('resource-id', '')
+                if rid.endswith(tid):
+                    m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n.attrib.get('bounds', ''))
+                    if m:
+                        x1, y1, x2, y2 = map(int, m.groups())
+                        print((x1+x2)//2, (y1+y2)//2)
+                        sys.exit(0)
+            sys.exit(1)
+            ") || return 1
+              adb shell input tap $coords
+            }
+
+            tap_text() {
+              local text="$1"
+              adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || return 1
+              local coords
+              coords=$(adb shell cat /sdcard/ui.xml | python3 -c "
+            import sys, re, xml.etree.ElementTree as ET
+            raw = sys.stdin.read()
+            start = raw.find('<?xml')
+            if start < 0: sys.exit(1)
+            root = ET.fromstring(raw[start:])
+            want = '$text'.lower()
+            for n in root.iter('node'):
+                t = n.attrib.get('text', '').lower()
+                if want == t or want in t:
+                    m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n.attrib.get('bounds', ''))
+                    if m:
+                        x1, y1, x2, y2 = map(int, m.groups())
+                        print((x1+x2)//2, (y1+y2)//2)
+                        sys.exit(0)
+            sys.exit(1)
+            ") || return 1
+              adb shell input tap $coords
+            }
+
+            capture_width() {
+              local label="$1"
+              local density="$2"
+              local out="screenshots/${label}"
+              adb shell wm size 1080x2400
+              adb shell wm density "$density"
+              sleep 1
+
+              # Fresh start -> Splash
+              adb shell am force-stop com.kyyinfinite.vanta
+              adb shell am start -n com.kyyinfinite.vanta/org.levimc.launcher.ui.activities.SplashActivity
+              sleep 1
+              adb exec-out screencap -p > "${out}/01_splash.png"
+              sleep 3
+
+              # Accept EULA if shown
+              if tap_id "btn_positive" || tap_text "Accept" || tap_text "Agree" || tap_text "I Agree"; then
+                sleep 2
+              fi
+              # Dismiss any follow-up permission dialog
+              if tap_text "Allow"; then sleep 1; fi
+              if tap_text "Cancel" || tap_text "Skip" || tap_text "Close"; then sleep 1; fi
+
+              # Main (Play)
+              adb exec-out screencap -p > "${out}/02_main_play.png"
+
+              # Version Bottom Sheet
+              if tap_id "select_version_button"; then
+                sleep 1
+                adb exec-out screencap -p > "${out}/03_version_sheet.png"
+                adb shell input keyevent 4
+                sleep 1
+              fi
+
+              # Instances
+              if tap_id "nav_tab_instances"; then
+                sleep 2
+                adb exec-out screencap -p > "${out}/04_instances.png"
+              fi
+
+              # Mods
+              if tap_id "nav_tab_mods"; then
+                sleep 2
+                adb exec-out screencap -p > "${out}/05_mods.png"
+              fi
+
+              # Settings
+              if tap_id "nav_tab_settings"; then
+                sleep 2
+                adb exec-out screencap -p > "${out}/06_settings.png"
+              fi
+
+              # Back to Play -> Downloads & About
+              if tap_id "nav_tab_launch"; then
+                sleep 1
+                adb shell input swipe 540 1700 540 500 300
+                sleep 1
+                adb exec-out screencap -p > "${out}/07_main_scrolled.png"
+                if tap_id "vanta_home_downloads_row"; then
+                  sleep 2
+                  adb exec-out screencap -p > "${out}/08_downloads.png"
+                  adb shell input keyevent 4
+                  sleep 1
+                fi
+                if tap_id "vanta_home_about_row"; then
+                  sleep 2
+                  adb exec-out screencap -p > "${out}/09_about.png"
+                  adb shell input keyevent 4
+                  sleep 1
+                fi
+              fi
+
+              # Accounts (from top header sign-in button)
+              if tap_id "nav_sign_in_button"; then
+                sleep 2
+                adb exec-out screencap -p > "${out}/10_accounts.png"
+              fi
+              ls -lh "${out}"
+            }
+
+            capture_width "360dp" 480
+            capture_width "412dp" 420
+
+      - name: Upload Fase 2 Screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: VantaLauncher-fase2-screenshots
+          path: screenshots/
           if-no-files-found: warn

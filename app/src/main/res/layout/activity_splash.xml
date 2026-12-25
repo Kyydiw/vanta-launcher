@@ -1,18 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Vanta Launcher modification: replaced logo drawable with Vanta mark. -->
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:padding="24dp" android:background="@color/background">
-    <ImageView android:layout_width="260dp" android:layout_height="260dp" android:src="@drawable/ic_vanta_logo" android:alpha="0.035" android:rotation="-18" android:importantForAccessibility="no" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <LinearLayout android:id="@+id/splash_brand" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toTopOf="@id/splash_footer" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
-        <ImageView android:id="@+id/imgLeaf" android:layout_width="80dp" android:layout_height="80dp" android:padding="10dp" android:src="@drawable/ic_vanta_logo" android:contentDescription="@string/splash_logo_desc" />
-        <TextView android:id="@+id/tvAppName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/app_name" android:textSize="30sp" android:fontFamily="sans-serif-medium" android:textColor="@color/text_primary" android:includeFontPadding="false" />
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:gravity="center" android:text="@string/splash_tagline" android:textSize="12sp" android:textColor="@color/text_secondary" />
+<!-- Vanta Launcher modification: redesigned portrait dark-graphite splash screen using Vanta tokens. -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/vanta_bg"
+    android:padding="@dimen/vanta_space_xxl">
+
+    <LinearLayout
+        android:id="@+id/splash_brand"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/splash_footer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imgLeaf"
+            android:layout_width="@dimen/vanta_logo_splash"
+            android:layout_height="@dimen/vanta_logo_splash"
+            android:background="@drawable/bg_vanta_elevated"
+            android:contentDescription="@string/splash_logo_desc"
+            android:padding="@dimen/vanta_space_md"
+            android:src="@drawable/ic_vanta_logo" />
+
+        <TextView
+            android:id="@+id/tvAppName"
+            style="@style/TextAppearance.Vanta.Display"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vanta_space_xl"
+            android:text="@string/vanta_splash_brand" />
+
+        <TextView
+            style="@style/TextAppearance.Vanta.Overline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vanta_space_xs"
+            android:gravity="center"
+            android:text="@string/vanta_splash_subtitle" />
     </LinearLayout>
-    <LinearLayout android:id="@+id/splash_footer" android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent">
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-            <TextView android:id="@+id/tvPreparing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/splash_opening" android:textSize="11sp" android:textColor="@color/text_secondary" />
-            <ProgressBar android:id="@+id/loadingBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="112dp" android:layout_height="3dp" android:layout_marginTop="8dp" android:indeterminate="true" android:indeterminateTint="@color/primary" />
+
+    <LinearLayout
+        android:id="@+id/splash_footer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/vanta_space_lg"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ProgressBar
+            android:id="@+id/loadingBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/vanta_accent_bar_height"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/vanta_accent" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/vanta_space_sm"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvPreparing"
+                style="@style/TextAppearance.Vanta.Meta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/splash_opening" />
+
+            <TextView
+                android:id="@+id/tvVersion"
+                style="@style/TextAppearance.Vanta.Meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
         </LinearLayout>
-        <TextView android:id="@+id/tvVersion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="11sp" android:fontFamily="monospace" android:textColor="@color/text_secondary" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

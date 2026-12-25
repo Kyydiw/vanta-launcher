@@ -33,13 +33,11 @@ public class SplashActivity extends BaseActivity {
         binding = ActivitySplashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         int accent = UiKit.accent(this);
-        int surface = getColor(R.color.background);
-        binding.getRoot().setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{ThemePalette.mix(surface, accent, UiKit.isDark(this) ? 0.12f : 0.06f), surface, surface}));
+        binding.getRoot().setBackgroundColor(getColor(R.color.vanta_bg));
         GradientDrawable tile = new GradientDrawable();
-        tile.setColor(Color.parseColor("#14161A"));
-        tile.setCornerRadius(UiKit.dp(this, 18));
-        tile.setStroke(Math.round(UiKit.dp(this, 1)), ThemePalette.withAlpha(accent, 0.35f));
+        tile.setColor(getColor(R.color.vanta_surface_elevated));
+        tile.setCornerRadius(getResources().getDimension(R.dimen.vanta_radius_sm));
+        tile.setStroke(getResources().getDimensionPixelSize(R.dimen.vanta_stroke), getColor(R.color.vanta_border_strong));
         binding.imgLeaf.setBackground(tile);
         binding.loadingBar.setIndeterminateTintList(ColorStateList.valueOf(accent));
         binding.tvVersion.setText(getString(R.string.splash_version, BuildConfig.VERSION_NAME));

@@ -1,25 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Vanta Launcher modification: removed news button. -->
+<!-- Vanta Launcher modification: removed news button and enlarged touch targets to 48dp. -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <ImageView
         android:id="@+id/nav_sign_in_button"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:background="@drawable/bg_shell_avatar"
+        android:layout_width="@dimen/vanta_touch_min"
+        android:layout_height="@dimen/vanta_touch_min"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/nav_sign_in_account"
-        android:padding="7dp"
+        android:padding="@dimen/vanta_space_md"
         android:src="@drawable/ic_ui_person"
         android:tooltipText="@string/nav_sign_in_account"
         android:visibility="gone"
-        app:tint="@color/text_primary" />
+        app:tint="@color/vanta_text_primary" />
 
     <FrameLayout
         android:id="@+id/nav_account_avatar_container"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="@dimen/vanta_touch_min"
+        android:layout_height="@dimen/vanta_touch_min"
         android:contentDescription="@string/nav_account"
+        android:padding="@dimen/vanta_space_sm"
         android:tooltipText="@string/nav_account"
         android:visibility="gone">
 

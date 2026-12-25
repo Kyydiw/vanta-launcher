@@ -10,18 +10,16 @@ Branch: `vanta/main`
 - `.github/workflows/android.yml`: skipped missing private Discord SDK with warning and ran `assembleDebug` + `:app:testDebugUnitTest` on CI.
 
 ## Fase 1 - Rebrand
-- `app/build.gradle`:
-  - Changed `applicationId` to `com.kyyinfinite.vanta` while keeping `namespace 'org.levimc.launcher'`, Java package `org.levimc.launcher`, and module `:minecraft` untouched.
-  - Changed beta `app_name` to `Vanta Launcher Beta` and configured APK filenames as `VantaLauncher-<buildType>-<versionName>[-unsigned].apk`.
-  - Kept `SKIP_PLAY_STORE_CHECK` hardcoded to `false` in `defaultConfig` and `debug`.
-  - Removed `google-services` and `firebase-crashlytics` plugins, Firebase/Crashlytics/Play Games v2 dependencies, Discord properties/BuildConfig fields, and `curseforge-debug-apikey.bin` XOR fallback logic.
-- `build.gradle`: removed `google-services` and `firebase-crashlytics` plugin declarations.
-- Removed `discord.properties`, `app/curseforge-debug-apikey.bin`, `.github/workflows/publish-news.yml`, `resources/launcher/news.json`, `core/discord/*`, `core/news/*`, `NewsActivity`, `NewsAdapter`, and news/changelog layouts.
-- `app/src/main/AndroidManifest.xml`: removed Discord queries/overrides, `com.google.android.gms.games.APP_ID`, `LauncherNewsMessagingService`, `NewsActivity`, and default-app `com.google.firebase.provider.FirebaseInitProvider` (`tools:node="remove"` without touching `:minecraft`). Confirmed `FileProvider` already uses `${applicationId}.fileprovider`.
-- `CrashReporter.kt` & `CrashActivity.kt`: removed Firebase Crashlytics integration while preserving local XCrash logging.
-- `MinecraftActivity.kt`: cleared hardcoded upstream Firebase fallback project/sender IDs (kept reading game APK resources if present).
-- `Application.kt`, `MinecraftProcessRestarter.kt`, `BaseActivity.java`, `MainActivity.java`, `SettingsActivity.java`, `FeatureSettings.java`, `shell_account_cluster.xml`, `view_settings_sections.xml`, `app/proguard-rules.pro`: removed Discord, News, ChangelogManager, and Crashlytics upload/privacy tab callers and UI.
-- `CurseForgeClient.java`, `CurseForgeActivity.java`, `MainActivity.java`: added `CurseForgeClient.isConfigured()`, guarded all API methods, hid the CurseForge entry when no API key is configured, and added a disabled state message.
-- Rebranded adaptive icon, legacy `mipmap-*` PNG icons, vector logo (`ic_vanta_logo`, `ic_vanta_logo_mono`), splash tile, notification/overlay logo references, `AboutActivity`, `SettingsActivity` GitHub/updater URLs (`Kyydiw/vanta-launcher`), `DownloadCreatorNotice`, User-Agent strings, backup folder name (`VantaLauncher/Backups`), `PlayAccountStore` keystore alias (`vanta_play_account`), `PackageEngine` error text, `PreloaderSignatureRulesManager` remote rules URL (`Kyydiw/vanta-launcher`), and strings across 70 locale XML files.
-- Removed 320 unused Discord/Crashlytics/News string entries across 32 locale XML files and 5 orphaned drawables (`bg_news_category.xml`, `bg_news_important.xml`, `bg_news_unread_dot.xml`, `ic_discord.xml`, `ic_nav_news.xml`).
-- `scripts/validate_release_content.py` & `.github/workflows/android.yml`: removed news validation and Discord/Firebase CI steps, built and verified `debug`, `beta`, and `release` (unsigned) APKs via `aapt2` and `BuildConfig` assertions, ran `:app:testDebugUnitTest`, and uploaded artifacts as `VantaLauncher-*`.
+- `app/build.gradle`: rebranded `applicationId` to `com.kyyinfinite.vanta`, kept `namespace 'org.levimc.launcher'` and `:minecraft` untouched, beta label `Vanta Launcher Beta`, `SKIP_PLAY_STORE_CHECK = false`, renamed APK outputs, removed Firebase/Crashlytics/Google Services/Discord/Play Games/CurseForge fallback key.
+- Removed Discord, News, ChangelogManager, Play Games `APP_ID`, `FirebaseInitProvider`, `curseforge-debug-apikey.bin`, 320 unused strings, and 5 orphaned drawables.
+- Added `CurseForgeClient.isConfigured()` guard, rebranded icons/splash/about/User-Agent/backup path/PlayAccountStore alias/PackageEngine message/PreloaderSignatureRulesManager URL (`Kyydiw/vanta-launcher`), and 70 locale XML files.
+
+## Fase 2 - Redesign, Portrait (Mobile First)
+- Accent color selected: **Electric Cobalt (`#3D7AF5`)** on **dark graphite (`#111316` / `#181B20` / `#20242B`)**, sharp radii (`2dp`–`6dp`–`8dp`), `48dp` minimum touch targets, condensed/monospace typography.
+- Added token/style/string resources: `vanta_tokens.xml`, `styles_vanta.xml`, `strings_vanta.xml`, and sharp Vanta shape drawables (`bg_vanta_*.xml`).
+- Remapped `values/colors.xml`, `values-night/colors.xml`, `values/styles_ui.xml`, `values/theme.xml`, `ThemePalette.java`, and `PersonalizationManager.java` fallback color to Vanta tokens.
+- `AndroidManifest.xml`: set 24 launcher UI activities to `portrait` while keeping `IntentHandler` (`android.app.lib_name=preloader`), `MinecraftLoadingActivity`, `MinecraftActivity` (`android.app.lib_name=preloader`), and `LauncherRestartActivity` in `sensorLandscape`.
+- `CutoutAvoider.java`, `shell_navbar.xml`, `shell_account_cluster.xml`, `BaseActivity.java`: rebuilt shell as portrait top header + 4-tab bottom navigation (`Play`, `Instances`, `Mods`, `Settings`) with Electric Cobalt top indicator bar and top/bottom/side notch & gesture bar insets.
+- `MinecraftLoadingActivity.kt`: kept immersive fullscreen via `shouldUseImmersiveFullscreen() = true`.
+- Redesigned `activity_splash.xml` / `SplashActivity.java`, `activity_main.xml` / `MainActivity.java` (mobile-first active instance card, pinned thumb-zone `PLAY` CTA, `BottomSheetDialog` version selector, quick access to Downloads/Packages/About/Content), `activity_instances.xml`, `activity_instance_settings.xml`, `activity_mods_fullscreen.xml` / `ModsFullscreenActivity.java`, `activity_settings.xml` / `SettingsActivity.java` / `SettingsNavigationView.java` (single-column portrait with horizontal scrollable category tabs), and updated secondary layouts/styles (`styles_about.xml`, `activity_about.xml`, `activity_msft_login.xml`, `activity_game_download.xml`, `activity_content_management.xml`, `activity_content_list.xml`, `activity_curseforge.xml`, `activity_quick_launch.xml`).
+- `.github/workflows/android.yml`: added best-effort Android 34 emulator screenshot job at `360dp` and `412dp`.

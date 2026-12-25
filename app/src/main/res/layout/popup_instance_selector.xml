@@ -1,70 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Vanta Launcher modification: restyled version selector as sharp dark-graphite bottom sheet. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/bg_vanta_sheet"
     android:orientation="vertical"
-    android:background="@drawable/dialog_background_black_border"
-    android:elevation="8dp"
-    android:minWidth="280dp"
-    android:maxWidth="360dp">
+    android:paddingBottom="@dimen/vanta_space_xl">
+
+    <View
+        android:layout_width="@dimen/vanta_handle_width"
+        android:layout_height="@dimen/vanta_handle_height"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/vanta_space_md"
+        android:background="@color/vanta_border_strong" />
+
+    <TextView
+        style="@style/TextAppearance.Vanta.Headline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/vanta_space_lg"
+        android:paddingTop="@dimen/vanta_space_md"
+        android:paddingEnd="@dimen/vanta_space_lg"
+        android:text="@string/vanta_version_sheet_title" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
-        android:layout_marginTop="12dp"
+        android:layout_height="@dimen/vanta_touch_min"
+        android:layout_marginStart="@dimen/vanta_space_lg"
+        android:layout_marginTop="@dimen/vanta_space_md"
+        android:layout_marginEnd="@dimen/vanta_space_lg"
+        android:background="@drawable/bg_vanta_elevated"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:background="@drawable/bg_search_field_light"
-        android:paddingHorizontal="12dp">
+        android:paddingStart="@dimen/vanta_space_md"
+        android:paddingEnd="@dimen/vanta_space_md">
 
         <ImageView
-            android:layout_width="18dp"
-            android:layout_height="18dp"
-            android:src="@drawable/ic_menu"
-            android:tint="@color/text_secondary" />
+            android:layout_width="@dimen/vanta_icon_md"
+            android:layout_height="@dimen/vanta_icon_md"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_ui_search"
+            app:tint="@color/vanta_text_secondary" />
 
         <EditText
             android:id="@+id/search_input"
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/vanta_space_sm"
             android:layout_weight="1"
-            android:layout_marginStart="8dp"
             android:background="@null"
+            android:fontFamily="sans-serif"
             android:hint="@string/search_instances_hint"
-            android:textColorHint="@color/text_secondary"
-            android:textColor="@color/on_surface"
-            android:textSize="13sp"
-            android:fontFamily="@font/misans"
-            android:inputType="text"
             android:imeOptions="actionSearch"
-            android:singleLine="true" />
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textColor="@color/vanta_text_primary"
+            android:textColorHint="@color/vanta_text_muted"
+            android:textSize="@dimen/vanta_text_body" />
     </LinearLayout>
 
     <TextView
+        android:id="@+id/sheet_empty_versions"
+        style="@style/TextAppearance.Vanta.Meta"
         android:layout_width="match_parent"
-        android:layout_height="36dp"
-        android:text="@string/instances_label"
-        android:textColor="@color/on_surface"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:fontFamily="@font/misans"
+        android:layout_height="wrap_content"
         android:gravity="center"
-        android:layout_marginTop="8dp"
-        android:layout_marginHorizontal="12dp"
-        android:background="@drawable/bg_instances_tab" />
+        android:padding="@dimen/vanta_space_xxl"
+        android:text="@string/vanta_version_sheet_empty"
+        android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_instances"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:maxHeight="300dp"
-        android:paddingHorizontal="12dp"
-        android:paddingTop="4dp"
-        android:paddingBottom="8dp"
+        android:layout_marginTop="@dimen/vanta_space_sm"
         android:clipToPadding="false"
-        android:overScrollMode="never"
-        android:nestedScrollingEnabled="true" />
-
+        android:maxHeight="340dp"
+        android:nestedScrollingEnabled="true"
+        android:overScrollMode="ifContentScrolls"
+        android:paddingStart="@dimen/vanta_space_lg"
+        android:paddingEnd="@dimen/vanta_space_lg" />
 </LinearLayout>

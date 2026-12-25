@@ -1,5 +1,7 @@
+// Vanta Launcher modification: added top/bottom status bar, notch, and gesture bar inset handling for portrait shell.
 package org.levimc.launcher.ui.widget;
 
+import android.graphics.Insets;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.Region;
@@ -33,26 +35,52 @@ public final class CutoutAvoider {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return;
         View bar = shell.findViewById(R.id.nav_bar_root);
         View content = shell.findViewById(R.id.shell_content);
-        Base base = new Base(bar, content);
+        View bottom = shell.findViewById(R.id.vanta_bottom_nav);
+        Base base = new Base(bar, content, bottom);
         String[] applied = {null};
         shell.setOnApplyWindowInsetsListener((v, insets) -> {
-            List<Rect> holes = holes(insets);
-            // Insets are re-dispatched often (system bars, focus); recompute only when the camera moved.
-            String signature = holes.toString();
+            int topInset;
+            int bottomInset;
+            int leftInset;
+            int rightInset;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                Insets safe = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                topInset = safe.top;
+                bottomInset = safe.bottom;
+                leftInset = safe.left;
+                rightInset = safe.right;
+            } else {
+                DisplayCutout cutout = insets.getDisplayCutout();
+                topInset = Math.max(insets.getSystemWindowInsetTop(), cutout != null ? cutout.getSafeInsetTop() : 0);
+                bottomInset = Math.max(insets.getSystemWindowInsetBottom(), cutout != null ? cutout.getSafeInsetBottom() : 0);
+                leftInset = Math.max(insets.getSystemWindowInsetLeft(), cutout != null ? cutout.getSafeInsetLeft() : 0);
+                rightInset = Math.max(insets.getSystemWindowInsetRight(), cutout != null ? cutout.getSafeInsetRight() : 0);
+            }
+            String signature = topInset + ":" + bottomInset + ":" + leftInset + ":" + rightInset;
             if (signature.equals(applied[0])) return insets;
             applied[0] = signature;
             base.restore();
-            beforeNextDraw(v, () -> {
-                float density = v.getResources().getDisplayMetrics().density;
-                int gap = Math.round(GAP_DP * density);
-                boolean changed = false;
-                for (Rect hole : holes) {
-                    boolean left = hole.centerX() < v.getWidth() / 2;
-                    if (bar != null) changed |= avoidInBar(bar, hole, left, gap);
-                    if (content != null) changed |= avoidInPage(content, hole, left, gap, Math.round(PAGE_CLEARANCE_DP * density));
-                }
-                return changed;
-            });
+            if (bar != null) {
+                bar.setPadding(
+                        bar.getPaddingLeft() + leftInset,
+                        bar.getPaddingTop() + topInset,
+                        bar.getPaddingRight() + rightInset,
+                        bar.getPaddingBottom());
+            }
+            if (content != null && (leftInset > 0 || rightInset > 0)) {
+                content.setPadding(
+                        content.getPaddingLeft() + leftInset,
+                        content.getPaddingTop(),
+                        content.getPaddingRight() + rightInset,
+                        content.getPaddingBottom());
+            }
+            if (bottom != null) {
+                bottom.setPadding(
+                        bottom.getPaddingLeft() + leftInset,
+                        bottom.getPaddingTop(),
+                        bottom.getPaddingRight() + rightInset,
+                        bottom.getPaddingBottom() + bottomInset);
+            }
             return insets;
         });
         shell.requestApplyInsets();

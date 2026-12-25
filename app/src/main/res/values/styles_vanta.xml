@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.Vanta.Display" parent="">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">@dimen/vanta_text_display</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/vanta_text_primary</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TextAppearance.Vanta.Headline" parent="">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">@dimen/vanta_text_headline</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/vanta_text_primary</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TextAppearance.Vanta.Title" parent="">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/vanta_text_title</item>
+        <item name="android:textColor">@color/vanta_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.Vanta.Body" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/vanta_text_body</item>
+        <item name="android:textColor">@color/vanta_text_primary</item>
+    </style>
+
+    <style name="TextAppearance.Vanta.Overline" parent="">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">@dimen/vanta_text_micro</item>
+        <item name="android:textColor">@color/vanta_text_muted</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+
+    <style name="TextAppearance.Vanta.Meta" parent="">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">@dimen/vanta_text_meta</item>
+        <item name="android:textColor">@color/vanta_text_secondary</item>
+    </style>
+
+    <style name="Widget.Vanta.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/vanta_surface</item>
+        <item name="cardCornerRadius">@dimen/vanta_radius_sm</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/vanta_border</item>
+        <item name="strokeWidth">@dimen/vanta_stroke</item>
+        <item name="contentPadding">0dp</item>
+    </style>
+
+    <style name="Widget.Vanta.Button.Primary" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:fontFamily">sans-serif-condensed</item>
+        <item name="android:textSize">@dimen/vanta_text_body</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:minHeight">@dimen/vanta_touch_min</item>
+        <item name="android:minWidth">@dimen/vanta_touch_min</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="backgroundTint">@color/vanta_accent</item>
+        <item name="android:textColor">@color/vanta_on_accent</item>
+        <item name="iconTint">@color/vanta_on_accent</item>
+        <item name="cornerRadius">@dimen/vanta_radius_sm</item>
+        <item name="rippleColor">@color/vanta_ripple</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.Vanta.Button.Secondary" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/vanta_text_label</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">@dimen/vanta_touch_min</item>
+        <item name="android:minWidth">@dimen/vanta_touch_min</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="backgroundTint">@color/vanta_surface_elevated</item>
+        <item name="android:textColor">@color/vanta_text_primary</item>
+        <item name="iconTint">@color/vanta_text_primary</item>
+        <item name="strokeColor">@color/vanta_border</item>
+        <item name="strokeWidth">@dimen/vanta_stroke</item>
+        <item name="cornerRadius">@dimen/vanta_radius_sm</item>
+        <item name="rippleColor">@color/vanta_ripple</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <style name="Widget.Vanta.Row" parent="">
+        <item name="android:minHeight">@dimen/vanta_touch_min</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">@dimen/vanta_space_lg</item>
+        <item name="android:paddingEnd">@dimen/vanta_space_lg</item>
+        <item name="android:paddingTop">@dimen/vanta_space_sm</item>
+        <item name="android:paddingBottom">@dimen/vanta_space_sm</item>
+    </style>
+
+    <style name="Widget.Vanta.BottomNavItem" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">@dimen/vanta_touch_min</item>
+        <item name="android:minWidth">@dimen/vanta_touch_min</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_vanta_nav_item</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">@dimen/vanta_text_meta</item>
+        <item name="android:textColor">@color/vanta_text_secondary</item>
+        <item name="android:drawablePadding">@dimen/vanta_space_xxs</item>
+        <item name="android:drawableTint">@color/vanta_text_secondary</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:paddingTop">@dimen/vanta_space_sm</item>
+        <item name="android:paddingBottom">@dimen/vanta_space_sm</item>
+    </style>
+
+    <style name="Widget.Vanta.Chip" parent="">
+        <item name="android:background">@drawable/bg_vanta_chip</item>
+        <item name="android:minHeight">@dimen/vanta_chip_min_height</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">@dimen/vanta_text_micro</item>
+        <item name="android:textColor">@color/vanta_accent_text</item>
+        <item name="android:paddingStart">@dimen/vanta_space_sm</item>
+        <item name="android:paddingEnd">@dimen/vanta_space_sm</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <style name="Widget.Vanta.Divider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/vanta_stroke</item>
+        <item name="android:background">@color/vanta_border</item>
+    </style>
+</resources>

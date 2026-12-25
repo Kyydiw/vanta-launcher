@@ -32,7 +32,7 @@ public class AboutActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_about);
-        setActiveNavTab(R.id.nav_tab_about);
+        setActiveNavTab(R.id.nav_tab_settings);
         setupLinks();
         styleActions();
         loadAvatars();

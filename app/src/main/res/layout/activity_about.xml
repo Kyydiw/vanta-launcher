@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Vanta Launcher modification: applied Vanta sharp card radii and 48dp touch targets. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/about_scroll" android:layout_width="match_parent" android:layout_height="match_parent" android:scrollbars="none" android:overScrollMode="ifContentScrolls" android:clipToPadding="false">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/about_root" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="6dp" android:paddingBottom="20dp" android:focusable="true" android:focusableInTouchMode="true" android:accessibilityPaneTitle="@string/about_page_title">
-        <com.google.android.material.card.MaterialCardView android:id="@+id/about_header" style="@style/Widget.Levi.Card" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="12dp" app:strokeColor="@color/divider">
+        <com.google.android.material.card.MaterialCardView android:id="@+id/about_header" style="@style/Widget.Vanta.Card" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="@dimen/vanta_radius_sm" app:strokeColor="@color/divider">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="10dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
                     <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/about_page_title" android:textAppearance="@style/TextAppearance.Levi.PageTitle" android:textSize="18sp" android:accessibilityHeading="true" android:layout_weight="1" />
@@ -10,7 +11,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/about_overview_panel" android:layout_marginTop="8dp">
-            <com.google.android.material.card.MaterialCardView android:id="@+id/about_people_column" style="@style/Widget.Levi.Card" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="12dp" app:strokeColor="@color/divider">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/about_people_column" style="@style/Widget.Vanta.Card" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="@dimen/vanta_radius_sm" app:strokeColor="@color/divider">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="10dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="22dp">
                         <FrameLayout android:id="@+id/about_authors_chip" android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_ui_icon_chip" android:importantForAccessibility="no">
@@ -18,7 +19,7 @@
                         </FrameLayout>
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/misc_about_authors" android:textAppearance="@style/TextAppearance.Levi.AboutTitle" android:layout_marginStart="8dp" android:accessibilityHeading="true" />
                     </LinearLayout>
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="44dp" android:layout_marginTop="6dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="@dimen/vanta_touch_min" android:layout_marginTop="6dp">
                         <ImageView android:id="@+id/author_avatar" android:layout_width="36dp" android:layout_height="36dp" android:scaleType="centerCrop" android:src="@drawable/ic_qa_account" android:contentDescription="@string/about_author_name" />
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
                             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/about_author_name" android:textAppearance="@style/TextAppearance.Levi.AboutTitle" android:textSize="14sp" />
@@ -30,7 +31,7 @@
                         <com.google.android.material.button.MaterialButton android:id="@+id/btn_patreon" style="@style/Widget.Levi.AboutLink" android:text="@string/about_patreon" android:layout_marginStart="6dp" app:icon="@drawable/ic_patreon" />
                     </LinearLayout>
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="6dp" android:layout_marginBottom="6dp" android:background="@color/divider" android:importantForAccessibility="no" />
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="44dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="@dimen/vanta_touch_min">
                         <ImageView android:id="@+id/maintainer_avatar" android:layout_width="36dp" android:layout_height="36dp" android:scaleType="centerCrop" android:src="@drawable/ic_qa_account" android:contentDescription="@string/about_maintainer_name" />
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
                             <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/about_maintainer_name" android:textAppearance="@style/TextAppearance.Levi.AboutTitle" android:textSize="14sp" />
@@ -44,7 +45,7 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
         <LinearLayout android:id="@+id/about_secondary_columns" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="10dp">
-            <com.google.android.material.card.MaterialCardView android:id="@+id/about_credits_panel" style="@style/Widget.Levi.Card" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="12dp" app:strokeColor="@color/divider" android:layout_marginTop="0dp">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/about_credits_panel" style="@style/Widget.Vanta.Card" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="@dimen/vanta_radius_sm" app:strokeColor="@color/divider" android:layout_marginTop="0dp">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="24dp">
                         <FrameLayout android:id="@+id/about_thanks_chip" android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_ui_icon_chip" android:importantForAccessibility="no">
@@ -63,7 +64,7 @@
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-            <com.google.android.material.card.MaterialCardView android:id="@+id/about_project_panel" style="@style/Widget.Levi.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:cardCornerRadius="12dp" app:strokeColor="@color/divider">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/about_project_panel" style="@style/Widget.Vanta.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:cardCornerRadius="@dimen/vanta_radius_sm" app:strokeColor="@color/divider">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="24dp">
                         <FrameLayout android:id="@+id/about_source_chip" android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_ui_icon_chip" android:importantForAccessibility="no">
